@@ -1,0 +1,198 @@
+{
+  "brand": {
+    "name": "Saffron Shield",
+    "tagline": "FIRE & LIFE SAFETY",
+    "accent": "#f57832"
+  },
+  "seo": {
+    "title": "Saffron Shield | Fire Protection & Safety, Mumbai",
+    "description": "Fire protection systems, extinguishers, maintenance and safety training from Saffron Shield in Kandivali West, Mumbai. Discuss your fire safety needs."
+  },
+  "hero": {
+    "eyebrow": "PREPARED TODAY. PROTECTED TOMORROW.",
+    "title": "Protection that",
+    "highlight": "never takes a day off.",
+    "description": "From the first safety assessment to the last system check. Fire protection solutions built around your people, your property, and your peace of mind.",
+    "primaryLabel": "Get a safety consultation",
+    "secondaryLabel": "Explore our services",
+    "note": "Fire protection. Maintenance. Training.",
+    "image": ""
+  },
+  "about": {
+    "eyebrow": "YOUR SAFETY. OUR PURPOSE.",
+    "title": "Because what you protect matters.",
+    "description": "A safer space starts with the right partner. Saffron Shield brings fire protection equipment, system installation, maintenance and practical training together, so you can approach safety with clarity and confidence.",
+    "point1": "Solutions shaped around your premises",
+    "point2": "Support through installation and maintenance",
+    "point3": "Clear guidance for your team"
+  },
+  "servicesIntro": {
+    "eyebrow": "COMPLETE FIRE PROTECTION",
+    "title": "Every layer of safety. One partner.",
+    "description": "Plan, protect and stay prepared with support across your fire safety needs."
+  },
+  "services": [
+    {
+      "title": "Fire system installation",
+      "description": "Hydrant and sprinkler systems planned and installed around the needs of your building.",
+      "icon": "hydrant",
+      "detail": "Discuss your site, system requirements and installation scope with our team. We help coordinate equipment selection, installation and handover.",
+      "tags": "Hydrants · Sprinklers"
+    },
+    {
+      "title": "Extinguishers & refilling",
+      "description": "The right first line of defence, with extinguisher supply, refilling and servicing.",
+      "icon": "extinguisher",
+      "detail": "Get help selecting suitable extinguisher types for your premises, arranging refilling and planning regular servicing.",
+      "tags": "Supply · Refill · Service"
+    },
+    {
+      "title": "Annual maintenance",
+      "description": "Keep your fire protection systems ready with scheduled inspections and maintenance.",
+      "icon": "tool",
+      "detail": "An annual maintenance plan can include scheduled inspections, condition reporting and service coordination. The final scope is agreed after a site review.",
+      "tags": "Inspection · AMC"
+    },
+    {
+      "title": "Detection & suppression",
+      "description": "Early detection and targeted suppression for spaces that need special protection.",
+      "icon": "alarm",
+      "detail": "Explore fire alarm panels, smoke detectors, tubing systems, gas suppression and kitchen suppression options for your specific application.",
+      "tags": "Alarms · Suppression"
+    },
+    {
+      "title": "Training & mock drills",
+      "description": "Help your people act with confidence through practical fire safety awareness.",
+      "icon": "people",
+      "detail": "Arrange fire safety awareness sessions, extinguisher familiarisation and evacuation mock drills tailored to your team and site.",
+      "tags": "Awareness · Preparedness"
+    },
+    {
+      "title": "Fire safety assessments",
+      "description": "Understand your premises, identify gaps and plan practical next steps.",
+      "icon": "clipboard",
+      "detail": "A site survey helps document existing equipment, identify maintenance needs and prioritise improvements. Ask our team about the assessment scope.",
+      "tags": "Site survey · Reports"
+    }
+  ],
+  "productsIntro": {
+    "eyebrow": "EQUIPPED TO PROTECT",
+    "title": "Small details. Critical difference.",
+    "description": "Explore the essentials of a considered fire safety setup. Ask us about specifications and availability."
+  },
+  "products": [
+    {
+      "title": "Fire extinguishers",
+      "category": "First response",
+      "description": "Portable protection options for different fire risks.",
+      "icon": "extinguisher",
+      "image": ""
+    },
+    {
+      "title": "Hydrant accessories",
+      "category": "Fire systems",
+      "description": "Hoses, valves and accessories for fire water systems.",
+      "icon": "hydrant",
+      "image": ""
+    },
+    {
+      "title": "Detectors & alarms",
+      "category": "Detection",
+      "description": "Smoke detection and alarm equipment for early warning.",
+      "icon": "alarm",
+      "image": ""
+    },
+    {
+      "title": "Emergency essentials",
+      "category": "Evacuation",
+      "description": "Safety signage, emergency lights and fire door solutions.",
+      "icon": "exit",
+      "image": ""
+    }
+  ],
+  "industriesIntro": {
+    "eyebrow": "BUILT AROUND YOUR SPACE",
+    "title": "Different spaces. The same commitment."
+  },
+  "industries": [
+    {
+      "title": "Residential societies",
+      "icon": "building"
+    },
+    {
+      "title": "Offices & commercial",
+      "icon": "office"
+    },
+    {
+      "title": "Industrial & warehouses",
+      "icon": "factory"
+    },
+    {
+      "title": "Hotels & hospitality",
+      "icon": "hotel"
+    },
+    {
+      "title": "Healthcare & education",
+      "icon": "health"
+    }
+  ],
+  "processIntro": {
+    "eyebrow": "A CLEAR PATH TO SAFETY",
+    "title": "From a conversation to a safer space."
+  },
+  "process": [
+    {
+      "title": "Understand",
+      "description": "Tell us about your premises, your concerns and what you need."
+    },
+    {
+      "title": "Assess & plan",
+      "description": "Review the site and agree a practical scope of work."
+    },
+    {
+      "title": "Put protection in place",
+      "description": "Coordinate equipment, installation and team guidance."
+    },
+    {
+      "title": "Keep it ready",
+      "description": "Plan routine checks, servicing and ongoing support."
+    }
+  ],
+  "faqsIntro": {
+    "eyebrow": "A LITTLE MORE CLARITY",
+    "title": "Your safety questions, answered."
+  },
+  "faqs": [
+    {
+      "question": "Can you help with an existing fire safety system?",
+      "answer": "Yes. Contact us to discuss an inspection or maintenance plan for your existing equipment. We will review the system and confirm what support is suitable."
+    },
+    {
+      "question": "Which fire extinguisher is right for my premises?",
+      "answer": "It depends on the fire risks, materials and layout of your premises. Share your requirements with our team so we can discuss suitable options rather than choosing by size alone."
+    },
+    {
+      "question": "Do you offer annual maintenance contracts?",
+      "answer": "You can enquire about an annual maintenance contract for fire protection equipment and systems. Inspection frequency and service coverage are agreed for your premises."
+    },
+    {
+      "question": "How do I request a quotation?",
+      "answer": "Use the enquiry form below, call us or message us on WhatsApp. Include your location, type of premises and the service or products you need."
+    }
+  ],
+  "contact": {
+    "eyebrow": "LET’S TALK SAFETY",
+    "title": "A safer tomorrow starts with a conversation.",
+    "description": "Tell us what you need. We’ll help you take the next step towards a better protected space.",
+    "phone": "+91 816 997 7177",
+    "email": "",
+    "whatsapp": "918169977177",
+    "address": "Kandivali West, Mumbai",
+    "hours": "",
+    "emergencyNote": "For an active fire or immediate danger, contact your local emergency services. This form is for business enquiries."
+  },
+  "footer": {
+    "description": "Thoughtful protection for people, property and peace of mind.",
+    "copyright": "Saffron Shield. All rights reserved."
+  }
+}

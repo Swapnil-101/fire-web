@@ -1,0 +1,17 @@
+data/admin.json
+data/inquiries.json
+data/backups/
+*.tmp
+.DS_Store
+
+# Local dependencies and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+# Existing local business documents (not website source)
+SHAFT_Website_Development_Costing.pdf
+shaft_website_costing.html
+pdf_previews/
