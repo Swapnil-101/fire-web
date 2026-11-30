@@ -13,15 +13,35 @@ async function api(url, options = {}) {
 function toast(message, error = false) { const t = $('#admin-toast'); clearTimeout(toastTimer); t.textContent = message; t.classList.toggle('error', error); toastTimer = setTimeout(() => t.textContent = '', error ? 10000 : 5000); }
 function setDirty() { dirty = true; const el = $('.save-indicator'); if (el) { el.textContent = 'Unsaved changes'; el.classList.add('dirty'); } }
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-function authView(setup) {
+function authView(setup, defaultLogin = false) {
   root.innerHTML = `<main class="auth-wrap"><div class="auth-card"><div class="auth-brand"><img src="/assets/logo.svg" width="42" height="48" alt=""><div><strong>Saffron Shield</strong><small>CONTENT MANAGER</small></div></div><h1>${setup ? 'Make it yours.' : 'Welcome back.'}</h1><p>${setup ? 'Set up your administrator account. Find the one-time setup code in the terminal where the server is running.' : 'Sign in to update your website and manage business enquiries.'}</p><form id="auth-form">${setup ? '<label>Setup code<input class="auth-code" name="code" required autocomplete="off" spellcheck="false" maxlength="24" placeholder="Code from the server terminal"></label>' : ''}<label>${setup ? 'Choose a password' : 'Password'}<input name="password" type="password" required ${setup ? 'minlength="12"' : ''} maxlength="200" autocomplete="${setup ? 'new-password' : 'current-password'}"></label>${setup ? '<label>Confirm password<input name="confirm" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><p class="help">Use at least 12 characters. Your password is securely hashed and is never included in content exports.</p>' : ''}<button class="button" type="submit">${setup ? 'Create administrator' : 'Sign in'}</button><p class="form-status error" id="auth-status" role="status"></p></form><a class="back-site" href="/">Return to the website</a></div></main>`;
   $('#auth-form').onsubmit = async e => {
     e.preventDefault(); const form = e.currentTarget; const btn = $('button', form); const data = Object.fromEntries(new FormData(form));
     if (setup && data.password !== data.confirm) { $('#auth-status').textContent = 'Passwords do not match.'; return; }
     btn.disabled = true;
-    try { await api(setup ? '/api/setup' : '/api/login', { method: 'POST', body: JSON.stringify(data) }); await load(); }
+    try { const result = await api(setup ? '/api/setup' : '/api/login', { method: 'POST', body: JSON.stringify(data) }); if (result.passwordChangeRequired) passwordChangeView(); else await load(); }
     catch (err) { $('#auth-status').textContent = err.message; }
     finally { btn.disabled = false; }
+  };
+  if (defaultLogin) {
+    const help = document.createElement('p'); help.className = 'help';
+    help.textContent = 'First sign-in: use the temporary password provided during setup or shown in the server terminal. You will need to replace it before managing the website.';
+    $('#auth-form').before(help);
+  }
+}
+function passwordChangeView() {
+  root.innerHTML = `<main class="auth-wrap"><div class="auth-card"><div class="auth-brand"><img src="/assets/logo.svg" width="42" height="48" alt=""><div><strong>Saffron Shield</strong><small>CONTENT MANAGER</small></div></div><h1>Choose your password.</h1><p>Replace the temporary default password to unlock content and enquiry management.</p><form id="first-password-form"><label>Current password<input name="current" type="password" autocomplete="current-password" required maxlength="200"></label><label>New password<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label><label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label><p class="help">Use at least 12 characters and choose a password different from the temporary default.</p><button class="button" type="submit">Save password and continue</button><p class="form-status error" id="first-password-status" role="status"></p></form><button class="inline-button back-site" id="first-signout">Sign out</button></div></main>`;
+  $('#first-password-form').onsubmit = async e => {
+    e.preventDefault(); const form = e.currentTarget; const button = $('button[type=submit]', form); const data = Object.fromEntries(new FormData(form));
+    if (data.password !== data.confirm) { $('#first-password-status').textContent = 'Passwords do not match.'; return; }
+    button.disabled = true;
+    try { await api('/api/password', { method: 'POST', body: JSON.stringify(data) }); await load(); }
+    catch (err) { $('#first-password-status').textContent = err.message; }
+    finally { button.disabled = false; }
+  };
+  $('#first-signout').onclick = async () => {
+    try { await api('/api/logout', { method: 'POST', body: '{}' }); authView(false, true); }
+    catch (err) { toast(err.message, true); }
   };
 }
 async function load() {
@@ -148,5 +168,5 @@ $('#password-form').onsubmit = async e => {
   catch (err) { $('#password-status').textContent = err.message; }
   finally { btn.disabled = false; }
 };
-try { const auth = await api('/api/auth'); if (auth.authenticated) await load(); else authView(auth.setupRequired); }
+try { const auth = await api('/api/auth'); if (auth.passwordChangeRequired) passwordChangeView(); else if (auth.authenticated) await load(); else authView(auth.setupRequired, auth.defaultLoginAvailable); }
 catch { root.innerHTML = '<main class="loading"><h1>Unable to connect.</h1><p>Start the server with <code>npm start</code>, then refresh this page.</p><a href="/">Return to website</a></main>'; }
